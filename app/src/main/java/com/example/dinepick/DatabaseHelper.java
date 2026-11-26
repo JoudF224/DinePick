@@ -10,6 +10,8 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.dinepick.CategoryAdapter.Category;
+import com.example.dinepick.RestaurantAdapter.Restaurant;
 /**
  * The ONE shared SQLite database for Dine & Pick Wheel.
  * Everyone uses it like this:   DatabaseHelper db = new DatabaseHelper(this);

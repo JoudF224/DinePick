@@ -25,6 +25,8 @@ public class RestaurantDetailsActivity extends AppCompatActivity {
     String details = "";
     String googleMapsUrl = "";
 
+    DatabaseHelper db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -39,6 +41,8 @@ public class RestaurantDetailsActivity extends AppCompatActivity {
         tvCategoryBadge = findViewById(R.id.tvCategoryBadge);
         tvDetails = findViewById(R.id.tvDetails);
         tvLocUrl = findViewById(R.id.tvLocUrl);
+
+        db = new DatabaseHelper(this);
 
         restaurantId = getIntent().getIntExtra(
                 Extras.RESTAURANT_ID, -1
@@ -85,17 +89,13 @@ public class RestaurantDetailsActivity extends AppCompatActivity {
     private void loadRestaurant() {
 
         RestaurantAdapter.Restaurant restaurant =
-                SampleData.getRestaurantById(restaurantId);
+                db.getRestaurant(restaurantId);
 
         if (restaurant != null) {
 
             restaurantName = restaurant.name;
-
-            categoryName =
-                    SampleData.getCategoryName(restaurant.categoryId);
-
+            categoryName = restaurant.categoryName;
             details = restaurant.details;
-
             googleMapsUrl = restaurant.googleMapsUrl;
         }
     }
@@ -131,5 +131,12 @@ public class RestaurantDetailsActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT
             ).show();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        db.close();
+        super.onDestroy();
     }
 }

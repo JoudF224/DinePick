@@ -27,15 +27,24 @@ public class RestaurantAdapter extends
         public final String details;
         public final String googleMapsUrl;
         public final int categoryId;
+        public final String categoryName;
+
+        public Restaurant(int id, String name, int categoryId,
+                          String categoryName, String details,
+                          String googleMapsUrl) {
+
+            this.id = id;
+            this.name = name;
+            this.categoryId = categoryId;
+            this.categoryName = categoryName;
+            this.details = details;
+            this.googleMapsUrl = googleMapsUrl;
+        }
 
         public Restaurant(int id, String name, String details,
                           String googleMapsUrl, int categoryId) {
 
-            this.id = id;
-            this.name = name;
-            this.details = details;
-            this.googleMapsUrl = googleMapsUrl;
-            this.categoryId = categoryId;
+            this(id, name, categoryId, "", details, googleMapsUrl);
         }
     }
 

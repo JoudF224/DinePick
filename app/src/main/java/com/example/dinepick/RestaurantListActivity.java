@@ -27,6 +27,8 @@ public class RestaurantListActivity extends AppCompatActivity {
     int categoryId;
     String categoryName;
 
+    DatabaseHelper db;
+
     ArrayList<RestaurantAdapter.Restaurant> restaurants;
 
     RestaurantAdapter adapter;
@@ -46,6 +48,8 @@ public class RestaurantListActivity extends AppCompatActivity {
         rvRestaurants = findViewById(R.id.rvRestaurants);
         layoutEmpty = findViewById(R.id.layoutEmpty);
 
+        db = new DatabaseHelper(this);
+
         categoryId = getIntent().getIntExtra(
                 Extras.CATEGORY_ID, -1
         );
@@ -55,7 +59,17 @@ public class RestaurantListActivity extends AppCompatActivity {
         );
 
         if (categoryName == null) {
-            categoryName = SampleData.getCategoryName(categoryId);
+
+            categoryName = "Unknown";
+
+            for (CategoryAdapter.Category category :
+                    db.getAllCategories()) {
+
+                if (category.id == categoryId) {
+                    categoryName = category.name;
+                    break;
+                }
+            }
         }
 
         tvTitle.setText(
@@ -65,8 +79,6 @@ public class RestaurantListActivity extends AppCompatActivity {
 
         restaurants = new ArrayList<>();
 
-        loadRestaurants();
-
         rvRestaurants.setLayoutManager(
                 new LinearLayoutManager(this)
         );
@@ -74,26 +86,6 @@ public class RestaurantListActivity extends AppCompatActivity {
         adapter = new RestaurantAdapter(restaurants);
 
         rvRestaurants.setAdapter(adapter);
-
-        tvCount.setText(
-                restaurants.size()
-                        + (restaurants.size() == 1
-                        ? " restaurant in this category"
-                        : " restaurants in this category")
-        );
-
-        if (restaurants.isEmpty()) {
-
-            layoutEmpty.setVisibility(View.VISIBLE);
-            rvRestaurants.setVisibility(View.GONE);
-            btnSpin.setEnabled(false);
-
-        } else {
-
-            layoutEmpty.setVisibility(View.GONE);
-            rvRestaurants.setVisibility(View.VISIBLE);
-            btnSpin.setEnabled(true);
-        }
 
         btnBack.setOnClickListener(v -> finish());
 
@@ -123,7 +115,43 @@ public class RestaurantListActivity extends AppCompatActivity {
         restaurants.clear();
 
         restaurants.addAll(
-                SampleData.getRestaurantsByCategory(categoryId)
+                db.getRestaurantsByCategory(categoryId)
         );
+
+        adapter.notifyDataSetChanged();
+
+        tvCount.setText(
+                restaurants.size()
+                        + (restaurants.size() == 1
+                        ? " restaurant in this category"
+                        : " restaurants in this category")
+        );
+
+        if (restaurants.isEmpty()) {
+
+            layoutEmpty.setVisibility(View.VISIBLE);
+            rvRestaurants.setVisibility(View.GONE);
+            btnSpin.setEnabled(false);
+
+        } else {
+
+            layoutEmpty.setVisibility(View.GONE);
+            rvRestaurants.setVisibility(View.VISIBLE);
+            btnSpin.setEnabled(true);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+        loadRestaurants();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        db.close();
+        super.onDestroy();
     }
 }

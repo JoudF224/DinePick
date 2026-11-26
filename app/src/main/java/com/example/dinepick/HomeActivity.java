@@ -10,13 +10,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
 
     TextView tvHello;
     MaterialButton btnLogout;
     RecyclerView rvCategories;
+
+    DatabaseHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +30,8 @@ public class HomeActivity extends AppCompatActivity {
         btnLogout = findViewById(R.id.btnLogout);
         rvCategories = findViewById(R.id.rvCategories);
 
+        db = new DatabaseHelper(this);
+
         String username = getIntent().getStringExtra(
                 Extras.USERNAME
         );
@@ -38,17 +42,9 @@ public class HomeActivity extends AppCompatActivity {
 
         tvHello.setText("Hello, " + username);
 
-        ArrayList<CategoryAdapter.Category> categories =
-                SampleData.getCategories();
-
         rvCategories.setLayoutManager(
                 new GridLayoutManager(this, 2)
         );
-
-        CategoryAdapter adapter =
-                new CategoryAdapter(categories);
-
-        rvCategories.setAdapter(adapter);
 
         btnLogout.setOnClickListener(v -> {
 
@@ -65,5 +61,30 @@ public class HomeActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+    }
+
+    private void loadCategories() {
+
+        List<CategoryAdapter.Category> categories =
+                db.getAllCategories();
+
+        CategoryAdapter adapter =
+                new CategoryAdapter(categories);
+
+        rvCategories.setAdapter(adapter);
+    }
+
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+        loadCategories();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        db.close();
+        super.onDestroy();
     }
 }
