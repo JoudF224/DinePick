@@ -91,7 +91,7 @@
         android:hint="Password"
         app:startIconDrawable="@drawable/ic_lock"
         app:endIconMode="password_toggle"
-        app:helperText="At least 8 characters"
+        app:helperText="At least 8 characters, 1 uppercase letter and 1 number"
         app:layout_constraintTop_toBottomOf="@id/tilEmail"
         android:layout_marginTop="16dp"
         app:layout_constraintStart_toStartOf="parent"
