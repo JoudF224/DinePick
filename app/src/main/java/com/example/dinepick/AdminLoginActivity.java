@@ -22,6 +22,9 @@ public class AdminLoginActivity extends AppCompatActivity {
     private TextView tvError;
     private DatabaseHelper db;
 
+    // Manages the admin's login session
+    private SessionManager sessionManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,6 +37,9 @@ public class AdminLoginActivity extends AppCompatActivity {
         });
 
         db = new DatabaseHelper(this);
+
+        // Initialize the session manager
+        sessionManager = new SessionManager(this);
 
         tilUsername = findViewById(R.id.tilUsername);
         tilPassword = findViewById(R.id.tilPassword);
@@ -66,14 +72,24 @@ public class AdminLoginActivity extends AppCompatActivity {
         }
         if (!ok) return;
 
+        // Check the admin's username and password using the database
         if (!db.loginAdmin(username, password)) {
-            tvError.setVisibility(View.VISIBLE);
-            return;
-        }
 
-        Intent intent = new Intent(this, AdminDashboardActivity.class);
-        intent.putExtra(Extras.USERNAME, username);
-        startActivity(intent);
-        finish();
+            // Display an error message when the admin credentials are incorrect
+            tvError.setText("Invalid username or password");
+            tvError.setVisibility(View.VISIBLE);
+
+        } else {
+
+            // Save the admin's session after a successful login
+            sessionManager.saveAdminSession(username);
+
+            // Open the admin dashboard and pass the admin username
+            Intent intent = new Intent(this, AdminDashboardActivity.class);
+            intent.putExtra(Extras.USERNAME, username);
+
+            startActivity(intent);
+            finish();
+        }
     }
 }
