@@ -20,6 +20,9 @@ public class HomeActivity extends AppCompatActivity {
 
     DatabaseHelper db;
 
+    /** Username from Login, or null for a guest (used to record category selections). */
+    String signedInUser;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -35,6 +38,8 @@ public class HomeActivity extends AppCompatActivity {
         String username = getIntent().getStringExtra(
                 Extras.USERNAME
         );
+
+        signedInUser = username;
 
         if (username == null || username.trim().isEmpty()) {
             username = "Guest";
@@ -69,7 +74,7 @@ public class HomeActivity extends AppCompatActivity {
                 db.getAllCategories();
 
         CategoryAdapter adapter =
-                new CategoryAdapter(categories);
+                new CategoryAdapter(categories, signedInUser);
 
         rvCategories.setAdapter(adapter);
     }

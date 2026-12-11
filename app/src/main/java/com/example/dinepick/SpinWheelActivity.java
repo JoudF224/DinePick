@@ -81,7 +81,8 @@ public class SpinWheelActivity extends AppCompatActivity {
             tvStatus.setText("Spinning…");
 
             wheel.spinTo(winnerIndex, () -> {
-                // db.insertSpin(winner.id);   // enable once Renad adds the spins table
+                // Save this spin to SQLite in the background (spin_wheel table)
+                SpinLogService.logSpin(this, categoryId, winner.id);
 
                 Intent intent = new Intent(this, WinnerActivity.class);
                 intent.putExtra(Extras.RESTAURANT_ID, winner.id);

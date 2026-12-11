@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="88dp"
+    android:layout_marginBottom="12dp"
+    style="@style/Widget.DinePick.Card"
+    android:clickable="true"
+    android:focusable="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Step 1 · First letter thumbnail -->
+        <TextView
+            android:id="@+id/tvInitial"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            style="@style/Text.DinePick.H2"
+            android:text="{initial}"
+            android:textColor="@color/primary_dark"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="center"
+            android:background="@drawable/bg_thumb"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="20dp"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="16dp" />
+
+        <!-- Step 2 · Name -->
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            style="@style/Text.DinePick.Title"
+            android:text="{name}"
+            android:textColor="@color/text_primary"
+            android:maxLines="1"
+            android:ellipsize="end"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="76dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="104dp" />
+
+        <!-- Step 3 · Category badge -->
+        <TextView
+            android:id="@+id/tvCategoryBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            style="@style/Widget.DinePick.Badge.Category"
+            android:text="{cat}"
+            android:textSize="11sp"
+            android:maxWidth="132dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="46dp"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="76dp" />
+
+        <!-- Step 4 · Edit -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEdit"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            style="@style/Widget.DinePick.Button.Icon.Soft"
+            app:icon="@drawable/ic_edit"
+            android:contentDescription="Edit"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="26dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="56dp" />
+
+        <!-- Step 5 · Delete -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDelete"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            style="@style/Widget.DinePick.Button.Icon.Danger"
+            app:icon="@drawable/ic_delete"
+            android:contentDescription="Delete"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="26dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="12dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

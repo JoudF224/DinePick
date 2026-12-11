@@ -61,6 +61,11 @@
         <activity
             android:name=".WinnerActivity" />
 
+        <!-- Started service that saves spin results and category selections to SQLite -->
+        <service
+            android:name=".SpinLogService"
+            android:exported="false" />
+
     </application>
 
 </manifest>
