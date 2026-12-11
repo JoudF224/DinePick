@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dine & Pick logo: a spin wheel with 6 wedges (wheel_1 … wheel_6),
+     a white hub and a dark pointer on top. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="112dp"
+    android:viewportWidth="108"
+    android:viewportHeight="112">
+
+    <!-- 6 wedges -->
+    <path android:fillColor="#CC3F28" android:strokeColor="#FFFFFF" android:strokeWidth="1.6"
+        android:pathData="M54,58 L54,14 A44,44 0 0,1 92.1,36 Z" />
+    <path android:fillColor="#F4B740" android:strokeColor="#FFFFFF" android:strokeWidth="1.6"
+        android:pathData="M54,58 L92.1,36 A44,44 0 0,1 92.1,80 Z" />
+    <path android:fillColor="#7FA87A" android:strokeColor="#FFFFFF" android:strokeWidth="1.6"
+        android:pathData="M54,58 L92.1,80 A44,44 0 0,1 54,102 Z" />
+    <path android:fillColor="#8E5A9B" android:strokeColor="#FFFFFF" android:strokeWidth="1.6"
+        android:pathData="M54,58 L54,102 A44,44 0 0,1 15.9,80 Z" />
+    <path android:fillColor="#2F9C95" android:strokeColor="#FFFFFF" android:strokeWidth="1.6"
+        android:pathData="M54,58 L15.9,80 A44,44 0 0,1 15.9,36 Z" />
+    <path android:fillColor="#FF8A65" android:strokeColor="#FFFFFF" android:strokeWidth="1.6"
+        android:pathData="M54,58 L15.9,36 A44,44 0 0,1 54,14 Z" />
+
+    <!-- white rim -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.4"
+        android:pathData="M10,58 A44,44 0 1,0 98,58 A44,44 0 1,0 10,58 Z" />
+
+    <!-- hub -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M42,58 A12,12 0 1,0 66,58 A12,12 0 1,0 42,58 Z" />
+    <path android:fillColor="#2B1D17"
+        android:pathData="M49.5,58 A4.5,4.5 0 1,0 58.5,58 A4.5,4.5 0 1,0 49.5,58 Z" />
+
+    <!-- pointer -->
+    <path android:fillColor="#2B1D17" android:strokeColor="#FFFFFF" android:strokeWidth="2.4"
+        android:strokeLineJoin="round"
+        android:pathData="M46,3 L62,3 L54,17 Z" />
+</vector>
