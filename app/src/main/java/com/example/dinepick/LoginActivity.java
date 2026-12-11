@@ -22,6 +22,9 @@ public class LoginActivity extends AppCompatActivity {
     private TextView tvError;
     private DatabaseHelper db;
 
+    // Manages the logged-in user's session
+    private SessionManager sessionManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,6 +37,10 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         db = new DatabaseHelper(this);
+
+        // Initialize the session manager
+        sessionManager = new SessionManager(this);
+
 
         tilEmail = findViewById(R.id.tilEmail);
         tilPassword = findViewById(R.id.tilPassword);
@@ -77,15 +84,24 @@ public class LoginActivity extends AppCompatActivity {
 
         // 2) check the database
         String username = db.loginUser(email, password);
-        if (username == null) {
-            tvError.setVisibility(View.VISIBLE); // error banner
-            return;
-        }
 
-        // 3) success -> Home
-        Intent intent = new Intent(this, HomeActivity.class);
-        intent.putExtra(Extras.USERNAME, username);
-        startActivity(intent);
-        finish();
+        if (username == null) {
+
+            // Display an error message when the login credentials are incorrect
+            tvError.setText("Invalid email or password");
+            tvError.setVisibility(View.VISIBLE);
+
+        } else {
+
+            // Save the user's session after a successful login
+            sessionManager.saveUserSession(username);
+
+            // Open the home screen and pass the username
+            Intent intent = new Intent(this, HomeActivity.class);
+            intent.putExtra(Extras.USERNAME, username);
+
+            startActivity(intent);
+            finish();
+        }
     }
 }
