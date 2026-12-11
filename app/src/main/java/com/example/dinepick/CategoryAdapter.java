@@ -26,8 +26,16 @@ public class CategoryAdapter extends
             R.color.tint_plum
     };
 
+    /** Signed-in username, or null (then the selection is not recorded). */
+    private final String username;
+
     public CategoryAdapter(List<Category> categories) {
+        this(categories, null);
+    }
+
+    public CategoryAdapter(List<Category> categories, String username) {
         this.categories = categories;
+        this.username = username;
     }
 
     public static class Category {
@@ -111,6 +119,9 @@ public class CategoryAdapter extends
 
             intent.putExtra(Extras.CATEGORY_ID, category.id);
             intent.putExtra(Extras.CATEGORY_NAME, category.name);
+
+            // User SELECTS Category → saved to SQLite in the background
+            SpinLogService.logCategorySelection(v.getContext(), username, category.id);
 
             v.getContext().startActivity(intent);
         });

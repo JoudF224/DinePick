@@ -1,6 +1,216 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/bg_cream"
+    tools:context=".RestaurantFormActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
+
+            <!-- Step 1 · Back -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                style="@style/Widget.DinePick.Button.Icon"
+                app:icon="@drawable/ic_arrow_back"
+                android:contentDescription="Back"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="16dp" />
+
+            <!-- Step 2 · Title ("Add restaurant" / "Edit restaurant") -->
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                style="@style/Text.DinePick.H2"
+                android:text="Add restaurant"
+                android:textColor="@color/text_primary"
+                android:gravity="center_vertical"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="68dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginEnd="24dp" />
+
+            <!-- Step 3 · Live initial preview -->
+            <TextView
+                android:id="@+id/tvPreviewInitial"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                style="@style/Text.DinePick.H1"
+                android:text="?"
+                android:textColor="@color/primary_dark"
+                android:fontFamily="@font/poppins_bold"
+                android:gravity="center"
+                android:background="@drawable/bg_circle_primary_light"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginTop="72dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Step 4 · Name -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                style="@style/Widget.DinePick.TextInput"
+                android:hint="Restaurant name"
+                app:startIconDrawable="@drawable/ic_storefront"
+                app:layout_constraintTop_toBottomOf="@id/tvPreviewInitial"
+                android:layout_marginTop="24dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginEnd="24dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Step 5 · Category dropdown -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilCategory"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                style="@style/Widget.DinePick.TextInput.Dropdown"
+                android:hint="Category"
+                app:startIconDrawable="@drawable/ic_category"
+                app:layout_constraintTop_toBottomOf="@id/tilName"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginEnd="24dp">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/actCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Step 6 · Details (max 150) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilDetails"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                style="@style/Widget.DinePick.TextInput"
+                android:hint="Details"
+                app:counterEnabled="true"
+                app:counterMaxLength="150"
+                app:layout_constraintTop_toBottomOf="@id/tilCategory"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginEnd="24dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3"
+                    android:gravity="top|start" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Step 7 · Google Maps URL -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilMapsUrl"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                style="@style/Widget.DinePick.TextInput"
+                android:hint="Google Maps URL"
+                app:startIconDrawable="@drawable/ic_link"
+                app:helperText="e.g. https://maps.google.com/?q=Albaik"
+                app:layout_constraintTop_toBottomOf="@id/tilDetails"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginEnd="24dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMapsUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textUri"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Step 8 · Test link -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTestLink"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                style="@style/Widget.DinePick.Button.Text"
+                android:text="Test link in Maps"
+                app:icon="@drawable/ic_open_in_new"
+                app:layout_constraintTop_toBottomOf="@id/tilMapsUrl"
+                android:layout_marginTop="4dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="24dp" />
+
+            <!-- Step 9 · Save -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                style="@style/Widget.DinePick.Button.Primary"
+                android:text="Save Restaurant"
+                app:layout_constraintTop_toBottomOf="@id/btnTestLink"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginEnd="24dp" />
+
+            <!-- Step 10 · Delete (edit mode only) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDelete"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                style="@style/Widget.DinePick.Button.Danger"
+                android:text="Delete Restaurant"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/btnSave"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginEnd="24dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

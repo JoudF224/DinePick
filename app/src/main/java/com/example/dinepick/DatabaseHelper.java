@@ -32,7 +32,7 @@ import com.example.dinepick.RestaurantAdapter.Restaurant;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "dinepick.db";
-    private static final int DB_VERSION = 2; // 2 = full ER schema (old data is reset on upgrade)
+    private static final int DB_VERSION = 4; // 2 = full ER schema, 3 = starter restaurants, 4 = exact branch links (old data is reset on upgrade)
 
     // Default admin account (change it here if the team wants another one)
     public static final String DEFAULT_ADMIN_USER = "admin";
@@ -110,7 +110,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.setForeignKeyConstraintsEnabled(true);
     }
 
-    /** Default admin + sample categories. Real restaurants are added from the admin screens. */
+    /** Default admin + starter categories and restaurants (Maryam). The admin can edit or delete them later. */
     private void seed(SQLiteDatabase db) {
         ContentValues admin = new ContentValues();
         admin.put("username", DEFAULT_ADMIN_USER);
@@ -118,13 +118,69 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         admin.put("password", hash(DEFAULT_ADMIN_PASS));
         long adminId = db.insert("admins", null, admin);
 
-        String[] cats = {"Burger", "Italian & Pasta", "Coffee & Desserts", "Traditional & Rice"};
-        for (String c : cats) {
-            ContentValues cv = new ContentValues();
-            cv.put("category_name", c);
-            cv.put("admin_id", adminId);
-            db.insert("categories", null, cv);
-        }
+        long burger = seedCategory(db, "Burger", adminId);
+        long italian = seedCategory(db, "Italian & Pasta", adminId);
+        long coffee = seedCategory(db, "Coffee & Desserts", adminId);
+        long traditional = seedCategory(db, "Traditional & Rice", adminId);
+
+        // name, details (max 150 chars), Google Maps link to one exact branch (place ID)
+        seedRestaurant(db, burger, adminId, "Burgerizzr",
+                "Saudi burger chain known for smash burgers and loaded fries. Al Faisaliyah branch, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.403568,50.063467&query_place_id=ChIJU-o4l8b9ST4R2t7nAJx-0RY");
+        seedRestaurant(db, burger, adminId, "Half Pound",
+                "Casual burger restaurant with beef and chicken burgers and loaded fries. Al Aziziyah, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.4587331,50.0807791&query_place_id=ChIJwT83Pon9ST4RRP-aI5feBBE");
+        seedRestaurant(db, burger, adminId, "Five Guys",
+                "Build-your-own burgers with many free toppings and fresh-cut fries. Al Khobar branch.",
+                "https://www.google.com/maps/search/?api=1&query=26.3037785,50.2040382&query_place_id=ChIJxRYKqvDDST4RZDNaQQ977zc");
+
+        seedRestaurant(db, italian, adminId, "Piatto",
+                "Italian restaurant serving pasta, pizza and steaks. Prince Turki Street, Al Khobar.",
+                "https://www.google.com/maps/search/?api=1&query=26.2985168,50.2228004&query_place_id=ChIJIzYz6UroST4RjlWLYwBtbA0");
+        seedRestaurant(db, italian, adminId, "Maestro Pizza",
+                "Saudi pizza chain with classic and special pizzas at friendly prices. King Saud Street, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.4264648,50.035341&query_place_id=ChIJLe5iU5H9ST4RGA9wwNBQQsE");
+        seedRestaurant(db, italian, adminId, "Sbarro",
+                "New York style pizza slices and baked pasta dishes. Dareen Mall, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.4613347,50.0649809&query_place_id=ChIJ_RU_EgD_ST4RVbTI3QtZDVM");
+
+        seedRestaurant(db, coffee, adminId, "Barn's",
+                "Local coffee shop for specialty coffee, cold drinks and pastries. Al Qadisiyah, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.4134936,50.0737796&query_place_id=ChIJx5koQu78ST4RclO1lonGcGU");
+        seedRestaurant(db, coffee, adminId, "Dr.Cafe Coffee",
+                "Saudi coffee chain with hot and iced drinks and light desserts. Al Wahah, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.3940861,50.0851322&query_place_id=ChIJGzxuRQD9ST4RAcb-JWzEZgk");
+        seedRestaurant(db, coffee, adminId, "Saadeddin Pastry",
+                "Arabic sweets, cakes and pastries, popular for gatherings. King Khalid Street, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.4321155,50.0805432&query_place_id=ChIJ_____0T8ST4RXIqNNFxkj8o");
+
+        seedRestaurant(db, traditional, adminId, "Al Romansiah",
+                "Traditional Saudi rice dishes like kabsa and mandi with grilled meat. Al Faisaliyah, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.4057892,50.0616851&query_place_id=ChIJZ40VJ-L8ST4R48LpXZGuH2c");
+        seedRestaurant(db, traditional, adminId, "Al Tazaj",
+                "Charcoal-grilled chicken served with rice, salads and sauces. Corniche, Al Khobar.",
+                "https://www.google.com/maps/search/?api=1&query=26.3185802,50.2230197&query_place_id=ChIJlf4C7qHpST4R1Je43Bl__ec");
+        seedRestaurant(db, traditional, adminId, "Shawaya House",
+                "Grilled chicken with mandi rice, a simple family meal. Al Badiyah, Dammam.",
+                "https://www.google.com/maps/search/?api=1&query=26.42865,50.0964091&query_place_id=ChIJTZD2R4H8ST4RwOVkye97QUg");
+    }
+
+    private long seedCategory(SQLiteDatabase db, String name, long adminId) {
+        ContentValues cv = new ContentValues();
+        cv.put("category_name", name);
+        cv.put("admin_id", adminId);
+        return db.insert("categories", null, cv);
+    }
+
+    private void seedRestaurant(SQLiteDatabase db, long categoryId, long adminId,
+                                String name, String details, String mapsUrl) {
+        ContentValues cv = new ContentValues();
+        cv.put("name", name);
+        cv.put("details", details);
+        cv.put("google_maps_url", mapsUrl);
+        cv.put("category_id", categoryId);
+        cv.put("admin_id", adminId);
+        db.insert("restaurants", null, cv);
     }
 
     // ------------------------------------------------------------ password hash
