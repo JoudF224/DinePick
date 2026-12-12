@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One category row in Manage Categories -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,6 +12,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+        <!-- Step 1 · Category emoji -->
         <TextView
             android:id="@+id/tvEmoji"
             android:layout_width="40dp"
@@ -24,6 +26,7 @@
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginStart="16dp" />
 
+        <!-- Step 2 · Name -->
         <TextView
             android:id="@+id/tvName"
             android:layout_width="0dp"
@@ -40,6 +43,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginEnd="104dp" />
 
+        <!-- Step 3 · Number of restaurants and category ID -->
         <TextView
             android:id="@+id/tvMeta"
             android:layout_width="0dp"
@@ -55,6 +59,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginEnd="104dp" />
 
+        <!-- Step 4 · Edit -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnEdit"
             android:layout_width="36dp"
@@ -67,6 +72,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginEnd="56dp" />
 
+        <!-- Step 5 · Delete -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDelete"
             android:layout_width="36dp"

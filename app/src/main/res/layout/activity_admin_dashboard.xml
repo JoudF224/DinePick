@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Admin Dashboard: statistics cards, management cards and Logout -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -8,6 +9,7 @@
     android:layout_height="match_parent"
     android:background="@color/bg_cream"
     tools:context=".AdminDashboardActivity">
+    <!-- Step 1 · Admin badge -->
     <TextView
         android:id="@+id/tvAdminBadge"
         android:layout_width="64dp"
@@ -20,6 +22,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="24dp" />
 
+    <!-- Step 2 · Logout button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogout"
         android:layout_width="40dp"
@@ -32,6 +35,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- Step 3 · Title -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
@@ -46,6 +50,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- Step 4 · Signed in as (admin username is set from code) -->
     <TextView
         android:id="@+id/tvSignedInAs"
         android:layout_width="0dp"
@@ -60,6 +65,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- Step 5 · Categories count card (number is set from code) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardStatCategories"
         android:layout_width="150dp"
@@ -101,6 +107,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Step 6 · Restaurants count card (number is set from code) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardStatRestaurants"
         android:layout_width="150dp"
@@ -142,6 +149,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Step 7 · Manage section title -->
     <TextView
         android:id="@+id/tvManageTitle"
         android:layout_width="200dp"
@@ -154,6 +162,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="24dp" />
 
+    <!-- Step 8 · Manage Categories card (opens ManageCategoriesActivity) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardManageCategories"
         android:layout_width="0dp"
@@ -225,6 +234,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Step 9 · Manage Restaurants card (opens ManageRestaurantsActivity) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardManageRestaurants"
         android:layout_width="0dp"
