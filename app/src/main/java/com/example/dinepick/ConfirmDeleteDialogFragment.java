@@ -64,6 +64,7 @@ public class ConfirmDeleteDialogFragment extends DialogFragment {
         return new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(args.getString(ARG_TITLE))
                 .setMessage(args.getString(ARG_MESSAGE))
+                .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.bg_dialog))
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Delete", (dialog, which) -> listener.onDeleteConfirmed(itemId))
                 .create();
