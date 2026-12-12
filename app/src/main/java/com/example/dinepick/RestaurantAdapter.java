@@ -20,6 +20,7 @@ public class RestaurantAdapter extends
         this.restaurants = restaurants;
     }
 
+    // Data model that stores restaurant information.
     public static class Restaurant {
 
         public final int id;
@@ -63,11 +64,13 @@ public class RestaurantAdapter extends
     public void onBindViewHolder(
             @NonNull RestaurantViewHolder holder, int position) {
 
+        // Bind restaurant data to the RecyclerView item.
         Restaurant restaurant = restaurants.get(position);
 
         holder.tvRestName.setText(restaurant.name);
         holder.tvRestDetails.setText(restaurant.details);
 
+        // Display the first letter of the restaurant name or a default symbol.
         if (restaurant.name != null &&
                 !restaurant.name.trim().isEmpty()) {
 
@@ -80,6 +83,7 @@ public class RestaurantAdapter extends
             holder.tvInitial.setText("?");
         }
 
+        // Open the restaurant details screen and pass the restaurant ID.
         holder.itemView.setOnClickListener(v -> {
 
             Intent intent = new Intent(

@@ -20,7 +20,7 @@ public class HomeActivity extends AppCompatActivity {
 
     DatabaseHelper db;
 
-    /** Username from Login, or null for a guest (used to record category selections). */
+    // Username used to record category selections.
     String signedInUser;
 
     @Override
@@ -47,17 +47,22 @@ public class HomeActivity extends AppCompatActivity {
 
         tvHello.setText("Hello, " + username);
 
+        // Display categories in a two-column grid.
         rvCategories.setLayoutManager(
                 new GridLayoutManager(this, 2)
         );
 
         btnLogout.setOnClickListener(v -> {
 
+            // Clear the saved session from SharedPreferences.
+            new SessionManager(this).logout();
+
             Intent intent = new Intent(
                     HomeActivity.this,
                     WelcomeActivity.class
             );
 
+            // Prevent returning to the home screen after logout.
             intent.setFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK |
                             Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -68,6 +73,7 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
+    // Load categories from SQLite and display them using the adapter
     private void loadCategories() {
 
         List<CategoryAdapter.Category> categories =
@@ -83,6 +89,8 @@ public class HomeActivity extends AppCompatActivity {
     protected void onResume() {
 
         super.onResume();
+
+        // Refresh categories to reflect any database changes.
         loadCategories();
     }
 

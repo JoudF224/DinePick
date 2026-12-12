@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Clickable card representing a restaurant in the list -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -13,6 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <!-- Display the first letter of the restaurant name -->
         <TextView
             android:id="@+id/tvInitial"
             android:layout_width="56dp"
@@ -28,6 +30,7 @@
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginStart="16dp" />
 
+        <!-- Display the restaurant name and brief details -->
         <TextView
             android:id="@+id/tvRestName"
             android:layout_width="0dp"
