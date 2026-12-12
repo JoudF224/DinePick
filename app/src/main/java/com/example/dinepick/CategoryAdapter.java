@@ -26,7 +26,6 @@ public class CategoryAdapter extends
             R.color.tint_plum
     };
 
-    /** Signed-in username, or null (then the selection is not recorded). */
     private final String username;
 
     public CategoryAdapter(List<Category> categories) {
@@ -38,6 +37,7 @@ public class CategoryAdapter extends
         this.username = username;
     }
 
+    // Data model for each restaurant category.
     public static class Category {
 
         public final int id;
@@ -51,6 +51,7 @@ public class CategoryAdapter extends
         }
     }
 
+    // Return a matching emoji based on the category name.
     public static String getEmoji(String name) {
 
         String value = name.toLowerCase(Locale.ROOT);
@@ -94,6 +95,7 @@ public class CategoryAdapter extends
     public void onBindViewHolder(
             @NonNull CategoryViewHolder holder, int position) {
 
+        // Bind category data to the RecyclerView item
         Category category = categories.get(position);
 
         holder.tvCatName.setText(category.name);
@@ -101,6 +103,8 @@ public class CategoryAdapter extends
         holder.tvCatCount.setText(
                 category.count + (category.count == 1 ? " place" : " places")
         );
+
+        // Cycle through the available background colors.
         int color = ContextCompat.getColor(
                 holder.itemView.getContext(),
                 colors[position % colors.length]
@@ -112,6 +116,7 @@ public class CategoryAdapter extends
 
         holder.itemView.setOnClickListener(v -> {
 
+            // Open the restaurant list for the selected category.
             Intent intent = new Intent(
                     v.getContext(),
                     RestaurantListActivity.class
@@ -120,7 +125,7 @@ public class CategoryAdapter extends
             intent.putExtra(Extras.CATEGORY_ID, category.id);
             intent.putExtra(Extras.CATEGORY_NAME, category.name);
 
-            // User SELECTS Category → saved to SQLite in the background
+            // User SELECTS Category , saved to SQLite in the background
             SpinLogService.logCategorySelection(v.getContext(), username, category.id);
 
             v.getContext().startActivity(intent);

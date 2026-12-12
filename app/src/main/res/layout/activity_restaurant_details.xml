@@ -44,6 +44,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+
+    <!-- Display the restaurant name and category badge -->
     <TextView
         android:id="@+id/tvName"
         android:layout_width="0dp"
@@ -71,6 +73,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Card displaying the restaurant description -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardAbout"
         android:layout_width="0dp"
@@ -121,6 +124,7 @@
 
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Card displaying the restaurant location link -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardLocation"
         android:layout_width="0dp"
@@ -185,6 +189,7 @@
 
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Button to open the restaurant location in Google Maps -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnOpenMaps"
         android:layout_width="0dp"

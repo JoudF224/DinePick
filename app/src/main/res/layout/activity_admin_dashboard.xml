@@ -56,7 +56,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         style="@style/Text.DinePick.Small"
-        android:text="Signed in as admin_noura"
+        android:text="Signed in as admin"
         android:textColor="@color/text_secondary"
         app:layout_constraintTop_toTopOf="parent"
         android:layout_marginTop="90dp"

@@ -50,6 +50,7 @@ public class RestaurantListActivity extends AppCompatActivity {
 
         db = new DatabaseHelper(this);
 
+        // Retrieve the selected category from the previous activity.
         categoryId = getIntent().getIntExtra(
                 Extras.CATEGORY_ID, -1
         );
@@ -58,6 +59,7 @@ public class RestaurantListActivity extends AppCompatActivity {
                 Extras.CATEGORY_NAME
         );
 
+        // Retrieve the category name from the database if it is missing.
         if (categoryName == null) {
 
             categoryName = "Unknown";
@@ -89,6 +91,7 @@ public class RestaurantListActivity extends AppCompatActivity {
 
         btnBack.setOnClickListener(v -> finish());
 
+        // Open the spin wheel and pass the selected category.
         btnSpin.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -110,6 +113,7 @@ public class RestaurantListActivity extends AppCompatActivity {
         });
     }
 
+    // Load restaurants for the selected category and update the adapter.
     private void loadRestaurants() {
 
         restaurants.clear();
@@ -127,6 +131,7 @@ public class RestaurantListActivity extends AppCompatActivity {
                         : " restaurants in this category")
         );
 
+// Show the empty state and disable the spin button if no restaurants exist.
         if (restaurants.isEmpty()) {
 
             layoutEmpty.setVisibility(View.VISIBLE);
@@ -145,6 +150,7 @@ public class RestaurantListActivity extends AppCompatActivity {
     protected void onResume() {
 
         super.onResume();
+        // Refresh the restaurant list to reflect any database changes.
         loadRestaurants();
     }
 
