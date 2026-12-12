@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Add / Edit category dialog (shown by CategoryDialogFragment) -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
+    <!-- Step 1 · Title (New category / Edit category, set from code) -->
     <TextView
         android:id="@+id/tvDialogTitle"
         android:layout_width="0dp"
@@ -18,6 +20,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- Step 2 · Category name field -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilCategoryName"
         android:layout_width="0dp"
@@ -38,6 +41,7 @@
             android:inputType="textCapWords" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <!-- Step 3 · Cancel -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCancel"
         android:layout_width="88dp"
@@ -49,6 +53,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="128dp" />
 
+    <!-- Step 4 · Save -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSave"
         android:layout_width="96dp"
