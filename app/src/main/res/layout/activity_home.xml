@@ -9,6 +9,7 @@
     android:background="@color/bg_cream"
     tools:context=".HomeActivity">
 
+    <!-- User greeting and logout section -->
     <TextView
         android:id="@+id/tvHello"
         android:layout_width="240dp"
@@ -45,6 +46,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="24dp" />
 
+    <!-- Promotional card introducing the spin wheel feature -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardPromo"
         android:layout_width="0dp"
@@ -117,6 +119,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="24dp" />
 
+    <!-- Display restaurant categories in a two-column grid -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCategories"
         android:layout_width="0dp"

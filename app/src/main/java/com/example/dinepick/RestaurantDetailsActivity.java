@@ -1,3 +1,4 @@
+
 package com.example.dinepick;
 
 import android.content.Intent;
@@ -11,7 +12,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 
-public class RestaurantDetailsActivity extends AppCompatActivity {
+public class RestaurantDetailsActivity extends AppCompatActivity
+        implements NetworkReceiver.Listener {
 
     MaterialButton btnBack, btnOpenMaps;
 
@@ -26,6 +28,7 @@ public class RestaurantDetailsActivity extends AppCompatActivity {
     String googleMapsUrl = "";
 
     DatabaseHelper db;
+    NetworkReceiver networkReceiver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,8 +87,11 @@ public class RestaurantDetailsActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
 
         btnOpenMaps.setOnClickListener(v -> openGoogleMaps());
+
+        networkReceiver = new NetworkReceiver(this);
     }
 
+    // Retrieve restaurant details from the SQLite database.
     private void loadRestaurant() {
 
         RestaurantAdapter.Restaurant restaurant =
@@ -114,6 +120,19 @@ public class RestaurantDetailsActivity extends AppCompatActivity {
             return;
         }
 
+        // Check internet connectivity before opening Google Maps.
+        if (!NetworkReceiver.isConnected(this)) {
+
+            Toast.makeText(
+                    this,
+                    NetworkReceiver.NO_INTERNET_MESSAGE,
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        // Use an implicit intent to open the restaurant location.
         Intent intent = new Intent(
                 Intent.ACTION_VIEW,
                 Uri.parse(googleMapsUrl)
@@ -123,11 +142,56 @@ public class RestaurantDetailsActivity extends AppCompatActivity {
 
             startActivity(intent);
 
+            // Handle the case when no application can open the location.
         } catch (ActivityNotFoundException e) {
 
             Toast.makeText(
                     this,
                     "No application available to open Maps",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+
+        if (networkReceiver != null) {
+
+            // Register the receiver to monitor network connectivity changes.
+            networkReceiver.register(this);
+            onNetworkChanged(NetworkReceiver.isConnected(this));
+        }
+    }
+
+    @Override
+    protected void onPause() {
+
+        super.onPause();
+
+        if (networkReceiver != null) {
+
+            // Unregister the receiver when the activity is paused.
+            networkReceiver.unregister(this);
+        }
+    }
+
+    @Override
+    // Update the Maps button based on network connectivity and link availability.
+    public void onNetworkChanged(boolean connected) {
+
+        boolean hasLink = googleMapsUrl != null
+                && !googleMapsUrl.trim().isEmpty();
+
+        btnOpenMaps.setEnabled(connected && hasLink);
+
+        if (!connected) {
+
+            Toast.makeText(
+                    this,
+                    NetworkReceiver.NO_INTERNET_MESSAGE,
                     Toast.LENGTH_SHORT
             ).show();
         }
