@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Winner Result screen: celebration header, a card with the winning restaurant,
+     and buttons to open Maps, view details, or spin again -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,6 +11,7 @@
     android:background="@color/bg_cream"
     tools:context=".WinnerActivity">
 
+    <!-- Celebration emoji at the top -->
     <TextView
         android:id="@+id/tvConfetti"
         android:layout_width="80dp"
@@ -21,6 +24,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- "WINNER" badge -->
     <TextView
         android:id="@+id/tvWinnerBadge"
         android:layout_width="96dp"
@@ -35,6 +39,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Subtitle under the badge -->
     <TextView
         android:id="@+id/tvSpoken"
         android:layout_width="0dp"
@@ -51,6 +56,7 @@
         android:layout_marginEnd="24dp" />
 
 
+    <!-- Winner card: shows the selected restaurant's info -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardWinner"
         android:layout_width="0dp"
@@ -69,6 +75,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
+            <!-- First letter of the restaurant name in a circle (set in code) -->
             <TextView
                 android:id="@+id/tvWinInitial"
                 android:layout_width="72dp"
@@ -85,6 +92,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
+            <!-- Restaurant name (placeholder text, replaced in code) -->
             <TextView
                 android:id="@+id/tvWinName"
                 android:layout_width="0dp"
@@ -101,6 +109,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginEnd="16dp" />
 
+            <!-- Category tag; hidden in code if the restaurant has no category -->
             <TextView
                 android:id="@+id/tvWinCategory"
                 android:layout_width="wrap_content"
@@ -113,6 +122,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
+            <!-- Short description, cut off with "…" after 2 lines -->
             <TextView
                 android:id="@+id/tvWinDetails"
                 android:layout_width="0dp"
@@ -134,6 +144,7 @@
 
 
     </com.google.android.material.card.MaterialCardView>
+    <!-- Main action: opens the restaurant in Google Maps (disabled when offline) -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnOpenMaps"
         android:layout_width="0dp"
@@ -148,6 +159,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- Opens the Restaurant Details screen -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnViewDetails"
         android:layout_width="0dp"
@@ -161,6 +173,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- Goes back to the wheel to spin again -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSpinAgain"
         android:layout_width="0dp"

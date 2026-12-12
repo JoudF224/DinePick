@@ -19,27 +19,31 @@ import androidx.core.content.res.ResourcesCompat;
 import java.util.ArrayList;
 import java.util.List;
 
+// Custom view that draws the spin wheel and animates the spin
 public class SpinWheelView extends View {
-    private Paint slicePaint;
-    private List<String> restaurants = new ArrayList<>();
-    private int[] sliceColors;
-    private RectF wheelBox;
-    private Paint dividerPaint;
-    private Paint textPaint;
-    private int lightText;
-    private int darkText;
+    private Paint slicePaint;                              // fills each slice
+    private List<String> restaurants = new ArrayList<>(); // names shown on the slices
+    private int[] sliceColors;                             // the 6 wheel colors, repeated
+    private RectF wheelBox;                                // square the wheel is drawn in
+    private Paint dividerPaint;                            // white lines between slices
+    private Paint textPaint;                               // restaurant names
+    private int lightText;                                 // white text for dark slices
+    private int darkText;                                  // dark text for light slices
 
 
+    // Constructor used when the view is created in code
     public SpinWheelView(Context context) {
         super(context);
         init();
     }
 
+    // Constructor used when the view is created from the XML layout
     public SpinWheelView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         init();
     }
 
+    // Set up colors and paints once, so onDraw doesn't create new objects every frame
     private void init() {
         slicePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         slicePaint.setStyle(Paint.Style.FILL);
@@ -53,6 +57,7 @@ public class SpinWheelView extends View {
         };
         wheelBox = new RectF();
 
+        // Converts dp to pixels for this screen
         float density = getResources().getDisplayMetrics().density;
 
         dividerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -70,6 +75,7 @@ public class SpinWheelView extends View {
         darkText  = ContextCompat.getColor(getContext(), R.color.text_primary);
     }
 
+    // Draws the wheel: one colored slice with a name for each restaurant
     @Override
     protected void onDraw(@NonNull Canvas canvas){
         super.onDraw(canvas);
@@ -77,14 +83,16 @@ public class SpinWheelView extends View {
         float centerY = getHeight() / 2f;
         float radius = Math.min(centerX, centerY);
 
+        // Nothing to draw if there are no restaurants
         if (restaurants.isEmpty()) {
             return;
         }
 
         wheelBox.set(centerX - radius, centerY - radius,centerX + radius, centerY + radius);
-        float sweep = 360f / restaurants.size();
+        float sweep = 360f / restaurants.size(); // angle of each slice
 
         for (int i = 0; i < restaurants.size(); i++) {
+            // Slice 0 is centered at the top (-90°), under the pointer
             float startAngle = -90 - sweep / 2 + i * sweep;
             slicePaint.setColor(sliceColors[i % 6]);
             canvas.drawArc(wheelBox, startAngle, sweep, true, slicePaint);
@@ -96,14 +104,18 @@ public class SpinWheelView extends View {
             float textX = centerX + (float) (radius * 0.62 * Math.cos(rad));
             float textY = centerY + (float) (radius * 0.62 * Math.sin(rad));
 
+            // Shorten long names so they fit inside the slice
             String label = restaurants.get(i);
             if (label.length() > 12) {
                 label = label.substring(0, 12) + "…";
             }
 
+            // White text on the darker colors (1 and 4), dark text on the rest
             int colorIndex = i % 6;
             textPaint.setColor((colorIndex == 0 || colorIndex == 3) ? lightText : darkText);
 
+            // Rotate the text along the slice, flipping it on the left half
+            // so it is never upside down
             float rotation = midAngle;
             float normalized = (midAngle + 360) % 360;
             if (normalized > 90 && normalized < 270) {
@@ -112,7 +124,7 @@ public class SpinWheelView extends View {
 
             canvas.save();
             canvas.rotate(rotation, textX, textY);
-            float centerOffset = (textPaint.descent() + textPaint.ascent()) / 2;
+            float centerOffset = (textPaint.descent() + textPaint.ascent()) / 2; // centers text vertically
             canvas.drawText(label, textX, textY - centerOffset, textPaint);
             canvas.restore();
         }
@@ -120,23 +132,27 @@ public class SpinWheelView extends View {
         slicePaint.setColor(ContextCompat.getColor(getContext(), R.color.wheel_1));
     }
 
+    // Gives the wheel its restaurant names and redraws it
     public void setItems(List<String> names) {
         restaurants = names;
         invalidate();
     }
 
+    // Spins the wheel so it stops with slice "index" under the pointer,
+    // then runs onEnd (used to open the Winner screen)
     public void spinTo(int index, Runnable onEnd) {
         float sweep = 360f / restaurants.size();
         float from = getRotation();
+        // 5 full turns, then the extra angle that brings the winner to the top
         float to = 5 * 360 + (360 - index * sweep);
 
         ObjectAnimator animator = ObjectAnimator.ofFloat(this, "rotation", from, to);
-        animator.setDuration(3500);
-        animator.setInterpolator(new DecelerateInterpolator(2f));
+        animator.setDuration(3500);                                // 3.5 seconds
+        animator.setInterpolator(new DecelerateInterpolator(2f)); // starts fast, slows down
         animator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
-                setRotation(to % 360);
+                setRotation(to % 360); // keep the angle small for the next spin
                 if (onEnd != null) {
                     onEnd.run();
                 }
@@ -145,6 +161,7 @@ public class SpinWheelView extends View {
         animator.start();
     }
 
+    // Color of a slice, used for the matching dot in the legend chips
     public int getSliceColor(int index) {
         return sliceColors[index % 6];
     }

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Spin Wheel screen: category badge, the wheel with its pointer, the SPIN button,
+     and a legend of the restaurants on the wheel -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,6 +11,7 @@
     android:background="@color/bg_cream"
     tools:context=".SpinWheelActivity">
 
+    <!-- Back button (top-left), returns to the previous screen -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBack"
         android:layout_width="40dp"
@@ -21,6 +24,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="16dp"/>
 
+    <!-- Screen title, next to the back button -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
@@ -36,6 +40,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- Selected category; the text is set in code (placeholder shown here) -->
     <TextView
         android:id="@+id/tvCategoryBadge"
         android:layout_width="wrap_content"
@@ -48,6 +53,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Short instruction for the user -->
     <TextView
         android:id="@+id/tvInstruction"
         android:layout_width="0dp"
@@ -63,6 +69,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- White circle behind the wheel, gives it a border -->
     <View
         android:id="@+id/viewWheelPlate"
         android:layout_width="312dp"
@@ -73,6 +80,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- The wheel itself: our custom SpinWheelView draws the slices and spins -->
     <com.example.dinepick.SpinWheelView
         android:id="@+id/wheelView"
         android:layout_width="296dp"
@@ -84,6 +92,7 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
 
+    <!-- Center hub on top of the wheel (does not rotate) -->
     <TextView
         android:id="@+id/tvHub"
         android:layout_width="64dp"
@@ -97,6 +106,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Pointer at the top; the slice under it when the wheel stops is the winner.
+         Highest elevation so it stays above the wheel -->
     <ImageView
         android:id="@+id/ivPointer"
         android:layout_width="32dp"
@@ -109,6 +120,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Status text: number of options, "Spinning…", or "No restaurants" (set in code) -->
     <TextView
         android:id="@+id/tvStatus"
         android:layout_width="0dp"
@@ -124,6 +136,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="24dp" />
 
+    <!-- SPIN button, starts the wheel animation -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSpin"
         android:layout_width="200dp"
@@ -135,6 +148,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Label above the legend -->
     <TextView
         android:id="@+id/tvOnWheel"
         android:layout_width="200dp"
@@ -148,6 +162,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="24dp" />
 
+    <!-- Legend: one chip per restaurant, with a dot matching its slice color (filled in code) -->
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipGroupLegend"
         android:layout_width="wrap_content"
